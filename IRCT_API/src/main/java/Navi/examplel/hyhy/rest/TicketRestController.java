@@ -1,0 +1,48 @@
+package Navi.examplel.hyhy.rest;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import Navi.examplel.hyhy.Servicee.TicketService;
+import Navi.examplel.hyhy.binding.Passenger;
+import Navi.examplel.hyhy.binding.Ticket;
+
+@RestController
+public class TicketRestController {
+  
+	@Autowired
+	TicketService service;
+	
+	@PostMapping(
+			value="/ticket",consumes = "application/json",produces = "application/json")
+	public ResponseEntity<Ticket> bookTicket(@RequestBody  Passenger p)
+	{
+		Ticket ticket=service.bookTicket(p);
+		return new ResponseEntity<>(ticket,HttpStatus.CREATED);
+	}
+	
+	@GetMapping(
+			value="/ticket/{tId}",
+			produces = "application/json")
+	public ResponseEntity<Ticket> getTicket(@PathVariable("tId") Integer tId) {
+		Ticket t=service.getTicket(tId);
+		return new ResponseEntity<>(t,HttpStatus.OK);
+	}
+	
+	@GetMapping(
+			value="/tickets",
+			produces = "application/json")
+
+	public ResponseEntity<List<Ticket>> getTickets(){
+		List<Ticket> gt=service.getTickets();
+		return new ResponseEntity<>(gt,HttpStatus.OK);
+	}
+}
